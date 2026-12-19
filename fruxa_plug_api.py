@@ -9,7 +9,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 from chatterbox.tts import ChatterboxTTS
 
-API_SECRET = "FRUXA_SHIELD_9921_SEC"
+API_SECRET =
 
 app = FastAPI(title="Fruxa Fast Single-GPU Plug Server", docs_url=None, redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
