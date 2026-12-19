@@ -46,19 +46,31 @@ window.FRUXA_ENGINE = {
     for(let i=0;i<out.length;i++){const s=Math.max(-1,Math.min(1,out[i]));dv.setInt16(44+i*2,s<0?s*0x8000:s*0x7FFF,true);}
     return new Blob([ab],{type:"audio/wav"});
   },
-  generateSequential:async function(dialogues,speakerMap,allVoices,plugUrl,onProgress){
-    const ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000}),pcmChunks=new Array(dialogues.length);
-    let next=0,done=0;const workersCount=Math.min(3,dialogues.length);
+  generateSequential: async function(dialogues,speakerMap,allVoices,plugUrl,onProgress){
+    if(localStorage.getItem("fprovider")==="vartaloop"){
+      const ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000}),pcmChunks=new Array(dialogues.length);
+      let next=0,done=0;const workersCount=Math.min(3,dialogues.length);
+      const worker=async()=>{while(next<dialogues.length){const idx=next++,item=dialogues[idx],vIdx=speakerMap[item.s]!=null?speakerMap[item.s]:0,v=allVoices[vIdx]||allVoices[0];
+        const res=await fetch("/api/vartaloop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:item.t,voice:v.id,style:["excited","sad","whisper"].includes(item.e)?item.e:"",format:"wav"})});
+        if(!res.ok){let msg="VartaLoop request failed ("+res.status+")";try{msg=(await res.json()).error||msg}catch(e){}throw new Error(msg)}
+        const dec=await ac.decodeAudioData(await res.arrayBuffer());pcmChunks[idx]=dec.getChannelData(0);done++;onProgress(done,dialogues.length,item.s);
+      }};
+      await Promise.all(Array.from({length:workersCount},worker));await ac.close();return pcmChunks;
+    }
+    const ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+    const pcmChunks=new Array(dialogues.length);let next=0,done=0;
+    const workersCount=Math.min(6,dialogues.length);
     const fetchOne=async payload=>{
-      for(let attempt=0;attempt<2;attempt++){
-        try{const res=await fetch("/api/vartaloop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-          if(!res.ok){let msg="VartaLoop request failed ("+res.status+")";try{msg=(await res.json()).error||msg}catch(e){}throw new Error(msg);}
+      for(let attempt=0;attempt<3;attempt++){
+        try{
+          const res=await fetch(plugUrl+"/v1/tts",{method:"POST",headers:{"Content-Type":"application/json","X-API-Key":"FRUXA_SHIELD_9921_SEC"},body:JSON.stringify(payload)});
+          if(!res.ok)throw new Error("Server Status "+res.status);
           return await res.arrayBuffer();
-        }catch(err){if(attempt===1)throw err;await new Promise(r=>setTimeout(r,1000));}
+        }catch(err){if(attempt===2)throw err;await new Promise(r=>setTimeout(r,1200))}
       }
     };
     const worker=async()=>{while(next<dialogues.length){const idx=next++,item=dialogues[idx],vIdx=speakerMap[item.s]!=null?speakerMap[item.s]:0,v=allVoices[vIdx]||allVoices[0];
-      const ab=await fetchOne({text:item.t,voice:v.id,style:["excited","sad","whisper"].includes(item.e)?item.e:"",format:"wav"});
+      const ab=await fetchOne({text:item.t,voice_file:v.file||"",emotion:item.e||"neutral",ref_b64:v.data||""});
       const dec=await ac.decodeAudioData(ab);pcmChunks[idx]=dec.getChannelData(0);done++;onProgress(done,dialogues.length,item.s);
     }};
     await Promise.all(Array.from({length:workersCount},worker));await ac.close();return pcmChunks;
