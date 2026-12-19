@@ -115,7 +115,7 @@ async function toggleRec(){if(rec){rec.stop();rec=null;rb.textContent="Record Mi
 function saveClone(){if(!cn.value.trim()||!sampleData)return alert("Please enter name and audio sample");CLONES.unshift({n:cn.value.trim(),g:cb.value,data:sampleData});localStorage.setItem("fclones",JSON.stringify(CLONES));rebuildV();chk();cm.style.display="none"}
 function delClone(i){CLONES.splice(i,1);localStorage.setItem("fclones",JSON.stringify(CLONES));rebuildV();chk()}
 function openWa(){window.open("https://wa.me")}
-function localLogin(){const name=(localLoginName.value||"").trim()||"Guest";localStorage.setItem("fu",JSON.stringify({name:name,local:true}));lb.style.display="none";checkPlugStatus()}
+function localLogin(){try{const field=document.getElementById("localLoginName");const overlay=document.getElementById("lb");const name=(field&&field.value?field.value:"").trim()||"Guest";localStorage.setItem("fu",JSON.stringify({name:name,local:true}));if(overlay)overlay.style.display="none";checkPlugStatus()}catch(e){alert("Login error: "+e.message)}}
 function logout(){localStorage.removeItem("fu");if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();lb.style.display="grid"}
 if(localStorage.getItem("fu")&&localStorage.getItem("fu").startsWith("{")){lb.style.display="none"}else{localStorage.removeItem("fu")}
 let _bt=0,_btt=null;function brandTap(){_bt++;clearTimeout(_btt);_btt=setTimeout(()=>_bt=0,1200);if(_bt>=5){_bt=0;openOwner();}}
