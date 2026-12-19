@@ -9,13 +9,13 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 from chatterbox.tts import ChatterboxTTS
 
-API_SECRET =
+API_SECRET = os.environ.get("FRUXA_API_SECRET", "")
 
 app = FastAPI(title="Fruxa Fast Single-GPU Plug Server", docs_url=None, redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 def check_auth(x_api_key: str):
-    if x_api_key != API_SECRET:
+    if not API_SECRET or x_api_key != API_SECRET:
         raise HTTPException(status_code=403, detail="Unauthorized Access Blocked")
 
 dev = torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
