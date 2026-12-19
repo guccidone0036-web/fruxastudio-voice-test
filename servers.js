@@ -1,6 +1,6 @@
 const _H = ["raw", "githubusercontent", "com"].join(".");
 const _API = ["api", "github", "com"].join(".");
-const _RT = ["ghp_pIWYDW7N7KbqFEg", "LIRvQT5XCbGLQGw3fqEvm"].join("");
+const _RT = "";
 window.FRUXA_SERVERS = {
   voiceRawFolder: "https://" + _H + "/guccidone0036-web/fruxastudio/main/voices/",
   plugRawUrl: "https://" + _H + "/guccidone0036-web/fruxastudio/main/plug.json",
