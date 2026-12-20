@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         amount: plan.amount,
         currency: "INR",
         receipt,
-        notes: { app: "Fruxa Voice Studio", plan: String(body.plan).toLowerCase(), email: verifiedEmail, quota: String(plan.quota), duration_days: "30" }
+        notes: { app: "Fruxa Voice Studio", plan: String(body.plan).toLowerCase(), email: verifiedEmail, quota: String(plan.quota) }
       })
     });
     const raw = await upstream.text();
