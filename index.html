@@ -5,32 +5,33 @@
 <title>Fruxa Voice Studio</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#061015;color:#e6f4f1;padding:10px}
+body{margin:0;background:#000;color:#e6f4f1;padding:10px}
 .w{max-width:940px;margin:auto}
-.c{background:#0b1920;border:1px solid #16303d;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.c{background:#020202;border:1px solid #171717;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:none}
 .r{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-button,select,input,textarea{background:#10232d;color:#e6f4f1;border:1px solid #1c3b4b;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer;transition:.15s}
-button:hover{filter:brightness(1.12)}
+button,select,input,textarea{background:#090909;color:#e6f4f1;border:1px solid #242424;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer;transition:.15s}
+button{box-shadow:0 0 8px rgba(59,130,246,.16),0 0 2px rgba(139,92,246,.18)}
+button:hover{filter:brightness(1.12);box-shadow:0 0 12px rgba(96,165,250,.34),0 0 6px rgba(139,92,246,.22)}
 .btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#032217;border:none;font-weight:700}
 .btn-blue{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;font-weight:700}
 .btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;font-weight:700}
 .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;font-weight:700}
 .btn-red{background:#2b1218;color:#f87171;border:1px solid #7f1d1d;font-weight:600}
 .e{background:#0c2b24;color:#10b981;border:1px solid #154c3f;border-radius:16px;padding:4px 9px;font-size:11px}
-textarea{width:100%;height:185px;background:#040b0f;color:#f0fdf4;border:1px solid #173442;border-radius:12px;padding:11px;margin:8px 0;font-size:13px;line-height:1.5;resize:vertical}
+textarea{width:100%;height:185px;background:#000;color:#f0fdf4;border:1px solid #222;border-radius:12px;padding:11px;margin:8px 0;font-size:13px;line-height:1.5;resize:vertical}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.sbox{background:#071319;border:1px solid #152e3b;border-radius:10px;padding:8px 10px}
+.sbox{background:#020202;border:1px solid #1b1b1b;border-radius:10px;padding:8px 10px}
 .sbox small{display:block;font-size:10px;color:#7ca1b2;text-transform:uppercase;letter-spacing:.5px}
 .sbox b{font-size:15px;color:#10b981}
-.cast{display:flex;justify-content:space-between;align-items:center;background:#09171e;border:1px solid #173544;padding:9px 12px;border-radius:12px;margin-top:7px;gap:6px}
-.ov{position:fixed;inset:0;background:rgba(3,8,12,.94);display:grid;place-items:center;padding:12px;z-index:9;overflow-y:auto}
-.md{background:#0b1920;border:1px solid #1b3a4b;border-radius:16px;max-width:680px;width:100%;padding:15px;max-height:90vh;overflow-y:auto}
+.cast{display:flex;justify-content:space-between;align-items:center;background:#020202;border:1px solid #1b1b1b;padding:9px 12px;border-radius:12px;margin-top:7px;gap:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.97);display:grid;place-items:center;padding:12px;z-index:9;overflow-y:auto}
+.md{background:#020202;border:1px solid #222;border-radius:16px;max-width:680px;width:100%;padding:15px;max-height:90vh;overflow-y:auto}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-top:10px}
-.vcard{background:#10232d;border:1px solid #1e3e4f;border-radius:12px;padding:10px}
-.pill{background:#10232d;border:1px solid #1e3e4f;padding:4px 10px;border-radius:16px;font-size:11px}
+.vcard{background:#020202;border:1px solid #222;border-radius:12px;padding:10px}
+.pill{background:#020202;border:1px solid #222;padding:4px 10px;border-radius:16px;font-size:11px}
 .pill.act{background:#10b981;color:#032217;font-weight:700;border:none}
-.pb{width:100%;height:8px;background:#040b0f;border-radius:9px;overflow:hidden;margin-top:6px}.pf{height:100%;width:0%;background:#10b981;transition:.2s}
-.tag{background:#10232d;border:1px solid #10b981;color:#10b981;padding:4px 9px;border-radius:14px;font-size:11px;display:inline-flex;align-items:center;gap:6px;margin:3px}
+.pb{width:100%;height:8px;background:#111;border-radius:9px;overflow:hidden;margin-top:6px}.pf{height:100%;width:0%;background:#10b981;transition:.2s}
+.tag{background:#050505;border:1px solid #10b981;color:#10b981;padding:4px 9px;border-radius:14px;font-size:11px;display:inline-flex;align-items:center;gap:6px;margin:3px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:12px;color:#8aa8b8}
 a{color:#10b981;text-decoration:none}
 </style>
@@ -71,7 +72,18 @@ a{color:#10b981;text-decoration:none}
   <div class="r" style="margin-top:10px"><button class="btn-blue" onclick="testPlug()">Test Plug</button><button class="btn-green" onclick="saveOwner()">Connect & Save</button></div>
 </div></div>
   <div class="w">
-  <div class="c r"><div onclick="brandTap()" style="cursor:pointer;user-select:none"><b id="brandName" style="font-size:15px">Fruxa Voice Studio</b> <small id="brandTag" style="color:#10b981;font-size:10px">PRO AI STUDIO • 26 VOICES</small></div><div class="r"><button id="googleLoginBtn" class="btn-purple" onclick="googleLogin()">🔐 Google Login</button><span id="googleUser" style="display:none;font-size:11px;color:#10b981"></span><button data-btn="history" class="btn-blue" onclick="openHist()">History</button><button data-btn="voiceClone" class="btn-green" onclick="openClone()">Voice Clone</button><button data-btn="upscaler" class="btn-orange" onclick="um.style.display='grid'">8K Upscaler</button></div></div>
+  <div class="c r"><div onclick="brandTap()" style="cursor:pointer;user-select:none"><b id="brandName" style="font-size:15px">Fruxa Voice Studio</b> <small id="brandTag" style="color:#10b981;font-size:10px">PRO AI STUDIO • 26 VOICES</small></div><div class="r"><button class="btn-purple" onclick="proModal.style.display='grid'">💎 Pro Plans</button><button id="googleLoginBtn" class="btn-purple" onclick="googleLogin()">🔐 Google Login</button><span id="googleUser" style="display:none;font-size:11px;color:#10b981"></span><button data-btn="history" class="btn-blue" onclick="openHist()">History</button><button data-btn="voiceClone" class="btn-green" onclick="openClone()">Voice Clone</button><button data-btn="upscaler" class="btn-orange" onclick="um.style.display='grid'">8K Upscaler</button></div></div>
+
+  <div id="proModal" class="ov" style="display:none"><div class="md" style="max-width:680px"><div class="r"><b style="font-size:15px;color:#c4b5fd">Fruxa Pro Plans & Payment</b><button class="btn-red" onclick="proModal.style.display='none'">Close ✕</button></div><div class="c" id="fruxaPlans" style="border:1px solid #8b5cf6;margin-top:10px">
+    <div class="r"><b style="font-size:15px;color:#c4b5fd">Fruxa Plans & Payment</b><span id="fruxaPlanStatus" class="e">Free plan • 2 minutes</span></div>
+    <div style="font-size:11px;color:#9ca3af;margin:6px 0 10px">Google login required. Purchased credits add to your balance and never expire.</div>
+    <div class="vgrid">
+      <div class="vcard"><b style="color:#10b981">Free</b><h3 style="margin:7px 0">₹0</h3><div style="font-size:12px;color:#9ca3af">2 minutes • 2,000 characters • Lifetime</div><button class="btn-green" style="width:100%;margin-top:10px" onclick="refreshPlanStatus()">Current Free Plan</button></div>
+      <div class="vcard"><b style="color:#38bdf8">Basic</b><h3 style="margin:7px 0">₹99</h3><div style="font-size:12px;color:#9ca3af">60 minutes • 60,000 characters</div><button class="btn-blue" style="width:100%;margin-top:10px" onclick="buyPlan('basic')">Buy Basic</button></div>
+      <div class="vcard"><b style="color:#c084fc">Premium</b><h3 style="margin:7px 0">₹199</h3><div style="font-size:12px;color:#9ca3af">140 minutes • 140,000 characters + 20,000 bonus credits</div><button class="btn-purple" style="width:100%;margin-top:10px" onclick="buyPlan('premium')">Buy Premium</button></div>
+    </div>
+    <div id="fruxaPayMsg" style="font-size:12px;color:#10b981;margin-top:8px"></div>
+  </div></div></div>
   <div id="clBox" class="c" style="display:none"><div class="r"><b style="font-size:12px">Saved Clones (<span id="ccnt">0</span>):</b><button class="btn-green" onclick="openClone()">Add Clone</button></div><div id="clList" style="margin-top:5px"></div></div>                                                                                                                                                                                   
   <div class="r"><b>Script Editor</b><div class="r"><button class="btn-purple" onclick="autoEmo()">✨ Auto-Emotion</button><label style="background:#10232d;border:1px solid #1c3b4b;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer">Upload .txt<input type="file" id="fi" accept=".txt" hidden></label><button data-btn="downloadTxt" onclick="dlTxt()">Download .txt</button><button data-btn="clear" class="btn-red" onclick="clr()">Clear</button></div></div>
     <div class="r" style="justify-content:flex-start;margin-top:8px"><button class="e" onclick="emo('[happy]')">[happy]</button><button class="e" onclick="emo('[sad]')">[sad]</button><button class="e" onclick="emo('[angry]')">[angry]</button><button class="e" onclick="emo('[excited]')">[excited]</button><button class="e" onclick="emo('[whisper]')">[whisper]</button><button class="e" onclick="emo('[friendly]')">[friendly]</button><button class="e" onclick="emo('[serious]')">[serious]</button></div>
@@ -115,12 +127,69 @@ async function toggleRec(){if(rec){rec.stop();rec=null;rb.textContent="Record Mi
 function saveClone(){if(!cn.value.trim()||!sampleData)return alert("Please enter name and audio sample");CLONES.unshift({n:cn.value.trim(),g:cb.value,data:sampleData});localStorage.setItem("fclones",JSON.stringify(CLONES));rebuildV();chk();cm.style.display="none"}
 function delClone(i){CLONES.splice(i,1);localStorage.setItem("fclones",JSON.stringify(CLONES));rebuildV();chk()}
 function openClone(){cm.style.display="grid"}
-function googleLogin(){const cid="22234869576-gn07rrdp9erdjlrt3v9vmrbppnculd8q.apps.googleusercontent.com";if(!window.google?.accounts?.id){alert("Google Login load nahi hua. Page refresh karke try karein.");return}google.accounts.id.initialize({client_id:cid,callback:handleGoogleLogin});const box=document.createElement("div");box.id="gLoginPopup";box.style.cssText="position:fixed;inset:0;background:#000b;z-index:99;display:grid;place-items:center";const panel=document.createElement("div");panel.style.cssText="background:#0b1920;padding:24px;border:1px solid #10b981;border-radius:14px;text-align:center";panel.innerHTML="<b style=\u0027display:block;margin-bottom:16px;color:#10b981\u0027>Sign in with Google</b>";const close=document.createElement("button");close.textContent="Cancel";close.style.marginTop="14px";close.onclick=()=>box.remove();panel.appendChild(close);box.appendChild(panel);document.body.appendChild(box);google.accounts.id.renderButton(panel,{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with"});google.accounts.id.prompt()}
-function handleGoogleLogin(response){try{const p=JSON.parse(atob(response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(!p.email||!p.email_verified)throw new Error("Google verified email nahi mila");localStorage.setItem("fruxa_google_user",JSON.stringify({name:p.name||p.email,email:p.email,picture:p.picture||""}));showGoogleUser();alert("Google account sign-in complete: "+p.email)}catch(e){alert("Google sign-in error: "+e.message)}}
+function googleLogin(){const cid="22234869576-gn07rrdp9erdjlrt3v9vmrbppnculd8q.apps.googleusercontent.com";if(!window.google?.accounts?.id){alert("Google Login load nahi hua. Page refresh karke try karein.");return}google.accounts.id.initialize({client_id:cid,callback:handleGoogleLogin,auto_select:false,ux_mode:"popup",cancel_on_tap_outside:true});const box=document.createElement("div");box.id="gLoginPopup";box.style.cssText="position:fixed;inset:0;background:#000b;z-index:99;display:grid;place-items:center";const panel=document.createElement("div");panel.style.cssText="background:#0b1920;padding:24px;border:1px solid #10b981;border-radius:14px;text-align:center";panel.innerHTML="<b style=\u0027display:block;margin-bottom:16px;color:#10b981\u0027>Sign in with Google</b>";const close=document.createElement("button");close.textContent="Cancel";close.style.marginTop="14px";close.onclick=()=>box.remove();panel.appendChild(close);box.appendChild(panel);document.body.appendChild(box);google.accounts.id.renderButton(panel,{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with"})}
+function handleGoogleLogin(response){try{const p=JSON.parse(atob(response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(!p.email||!p.email_verified)throw new Error("Google verified email nahi mila");localStorage.setItem("fruxa_google_user",JSON.stringify({name:p.name||p.email,email:p.email,picture:p.picture||"",credential:response.credential}));google.accounts.id.cancel();document.getElementById("gLoginPopup")?.remove();showGoogleUser();}catch(e){alert("Google sign-in error: "+e.message)}}
 function showGoogleUser(){const u=JSON.parse(localStorage.getItem("fruxa_google_user")||"null");if(u){googleLoginBtn.textContent="Logout";googleLoginBtn.onclick=googleLogout;googleUser.style.display="inline";googleUser.textContent="✓ "+u.email}else{googleLoginBtn.textContent="🔐 Google Login";googleLoginBtn.onclick=googleLogin;googleUser.style.display="none"}}
-function googleLogout(){localStorage.removeItem("fruxa_google_user");showGoogleUser()}
+function googleLogout(){localStorage.removeItem("fruxa_google_user");showGoogleUser();refreshPlanStatus()}
 function openWa(){window.open("https://wa.me")}
-let _bt=0,_btt=null;function brandTap(){_bt++;clearTimeout(_btt);_btt=setTimeout(()=>_bt=0,1200);if(_bt>=5){_bt=0;openOwner();}}
+
+const FRUXA_PLAN_KEY="fruxa_verified_plan_v1";
+function getGoogleUser(){try{return JSON.parse(localStorage.getItem("fruxa_google_user")||"null")}catch(e){return null}}
+async function refreshPlanStatus(){
+  const el=document.getElementById("fruxaPlanStatus");if(!el)return;
+  const u=getGoogleUser();if(!u||!u.credential){el.textContent="Google Login • 2 minutes Free";return}
+  el.textContent="Checking secure prepaid balance...";
+  try{
+    const r=await fetch("/api/credits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email,googleCredential:u.credential})});
+    const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Balance unavailable");
+    el.textContent="Prepaid balance • "+Number(d.balanceChars||0).toLocaleString()+" characters (never expires)";
+  }catch(e){el.textContent="Credit balance check failed • "+e.message}
+}
+async function loadRazorpayCheckout(){
+  if(window.Razorpay)return true;
+  return new Promise(resolve=>{const s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s);});
+}
+async function buyPlan(plan){
+  const msg=document.getElementById("fruxaPayMsg"),u=getGoogleUser();
+  if(!u||!u.email||!u.credential){msg.textContent="Please sign in with Google first.";return alert("Pehle Google Login karein.");}
+  msg.textContent="Creating secure Razorpay order...";
+  try{
+    const orderRes=await fetch("/api/razorpay-create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan,email:u.email,googleCredential:u.credential})});
+    const order=await orderRes.json();if(!orderRes.ok)throw new Error(order.error||"Order create nahi hua.");
+    if(!await loadRazorpayCheckout())throw new Error("Razorpay Checkout load nahi hua.");
+    const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,name:"Fruxa Voice Studio",description:plan==="basic"?"Basic — 60,000 prepaid characters":"Premium — 140,000 prepaid characters",prefill:{email:u.email},theme:{color:"#8b5cf6"},
+      handler:async function(response){
+        msg.textContent="Payment received. Verifying securely...";
+        try{
+          const vr=await fetch("/api/razorpay-verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...response,plan,email:u.email,googleCredential:u.credential})});
+          const v=await vr.json();if(!vr.ok||!v.verified||!v.credited)throw new Error(v.error||"Payment verification/crediting failed.");
+          msg.textContent="Payment verified. Credits added; balance "+Number(v.balanceChars||0).toLocaleString()+" characters.";
+          await refreshPlanStatus();alert("Payment verified! Credits added to your permanent balance.");
+        }catch(e){msg.textContent="Payment done, but credit verification failed: "+e.message+" Contact support with payment ID.";alert(msg.textContent);}
+      },
+      modal:{ondismiss:function(){msg.textContent="Checkout closed. Credits add only after verified payment."}}
+    });
+    checkout.on("payment.failed",function(response){msg.textContent="Payment failed: "+(response.error.description||"Please try again.");});
+    checkout.open();
+  }catch(e){msg.textContent=e.message||"Payment setup error.";alert(msg.textContent);}
+}
+async function checkPlanQuota(){
+  const u=getGoogleUser();if(!u||!u.credential){alert("Pehle Google Login karein.");return false;}
+  const chars=D.reduce((n,x)=>n+x.t.length,0);
+  try{
+    const r=await fetch("/api/credits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email,googleCredential:u.credential})});
+    const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Balance check failed.");
+    if(chars>Number(d.balanceChars||0)){alert("Insufficient credits. Current balance: "+Number(d.balanceChars||0).toLocaleString()+" characters. Script chhoti karein ya Basic/Premium credits buy karein.");return false;}
+    return true;
+  }catch(e){alert("Secure credit check failed: "+e.message);return false;}
+}
+async function consumePlanQuota(){
+  const u=getGoogleUser(),chars=D.reduce((n,x)=>n+x.t.length,0);
+  const r=await fetch("/api/credits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"consume",chars,email:u.email,googleCredential:u.credential})});
+  const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Credit deduction failed.");
+  await refreshPlanStatus();
+}
+let _bt=0,_btt=null;function brandTap(){_bt++;clearTimeout(_btt);_btt=setTimeout(()=>_bt=0,1200);if(_bt>=8){_bt=0;openOwner();}}
 function openOwner(){oProvider.value=localStorage.getItem("fprovider")||"chatterbox";oPlug.value=FRUXA_SERVERS.getPlugUrl();oGh.value="";plugTestStat.textContent="";providerChanged();om.style.display="grid"}
 async function providerChanged(){const isV=oProvider.value==="vartaloop";oPlug.style.display=isV?"none":"block";oGh.style.display=isV?"none":"block";plugUrlLabel.style.display=isV?"none":"block";ghLabel.style.display=isV?"none":"block";vartaHelp.style.display=isV?"block":"none";plugTestStat.textContent=isV?"VartaLoop key Vercel Environment Variables mein VARTALOOP_API_KEY naam se set honi chahiye.":"";if(isV)await loadVartaVoices()}
 async function loadVartaVoices(){try{const r=await fetch("/api/vartaloop");const d=await r.json();if(!r.ok)throw new Error(d.error||"VartaLoop API not configured");VARTALOOP_VOICES=(d.voices||[]).map(v=>({name:v.name.charAt(0).toUpperCase()+v.name.slice(1),id:v.name,gender:v.gender==="female"?"Female":"Male",cat:v.language||"Hindi / Hinglish",styles:v.styles||[],provider:"vartaloop"}));if(!VARTALOOP_VOICES.length)throw new Error("No voices returned by VartaLoop");plugTestStat.textContent="VartaLoop voices ready: "+VARTALOOP_VOICES.length;chk()}catch(e){plugTestStat.textContent=e.message}}
@@ -136,9 +205,11 @@ function dlTxt(){const a=document.createElement("a");a.href=URL.createObjectURL(
 fi.onchange=e=>{const r=new FileReader();r.onload=()=>{sc.value=r.result;saveDraft();chk()};if(e.target.files[0])r.readAsText(e.target.files[0])};
 function openHist(){hm.style.display="grid";hList.innerHTML=HIST.length?HIST.map((h,i)=>`<div class="vcard" style="margin-bottom:6px"><div class="r"><b>${h.dt}</b><button class="btn-green" onclick="sc.value=HIST[${i}].txt;saveDraft();chk();hm.style.display='none'">Load Script</button></div><div style="color:#8aa8b8;margin-top:4px">${h.txt.slice(0,90)}...</div></div>`).join(""):"No saved history yet."}
 function chk(){const res=FRUXA_ENGINE.parseScript(sc.value);D=res.dialogues;const ks=res.speakerList,list=activeVoices();stCast.textContent=ks.length+" / 30";updStats();ls.innerHTML="";const off=CLONES.length;ks.forEach((s,i)=>{if(SV[s]==null)SV[s]=localStorage.getItem("fprovider")==="vartaloop"?Math.min(i,list.length-1):off+(i%FRUXA_VOICES.length);const v=list[SV[s]]||list[0];ls.innerHTML+=`<div class="cast"><div><b>${i+1}. ${s}</b><div style="font-size:11px;color:#10b981">${v.name} (${v.cat})</div></div><div style="display:flex;gap:5px"><button data-btn="selectVoice" class="btn-purple" onclick="openVModal('${s.replace(/'/g,"\\'")}')">Select Voice</button><button onclick="prevOrig(${SV[s]})">Preview</button></div></div>`});if(window.FRUXA_UI)FRUXA_UI.applyLayout()}
-async function startGen(){chk();if(!D.length)return alert("Please paste your script first!");const isVarta=localStorage.getItem("fprovider")==="vartaloop";const plugUrl=FRUXA_SERVERS.getPlugUrl();if(isVarta&&!VARTALOOP_VOICES.length){await loadVartaVoices();if(!VARTALOOP_VOICES.length)return openOwner()}if(!isVarta&&!plugUrl)return openOwner();HIST.unshift({dt:new Date().toLocaleString(),txt:sc.value});if(HIST.length>20)HIST.pop();localStorage.setItem("fhist",JSON.stringify(HIST));gb.disabled=true;pr.style.display="block";ot.style.display="none";try{let chunks=await FRUXA_ENGINE.generateSequential(D,SV,activeVoices(),plugUrl,(c,t,spk)=>{const p=Math.round((c/t)*100);pc.textContent=p+"%";pf.style.width=p+"%";st.textContent=`Generating ${spk} (${c}/${t})...`});const gap=Math.max(0,+gapBox.value||150);const wavBlob=FRUXA_ENGINE.buildWav(chunks,gap,24000);const url=URL.createObjectURL(wavBlob);au.src=url;dl.href=url;ot.style.display="block";pr.style.display="none"}catch(e){alert(e.message);pr.style.display="none"}finally{gb.disabled=false}}
-sc.value=localStorage.getItem("fdraft_new")||"";rebuildV();showGoogleUser();chk();FRUXA_SERVERS.syncPlug();checkPlugStatus();
+async function startGen(){chk();if(!D.length)return alert("Please paste your script first!");if(!await checkPlanQuota())return;const isVarta=localStorage.getItem("fprovider")==="vartaloop";const plugUrl=FRUXA_SERVERS.getPlugUrl();if(isVarta&&!VARTALOOP_VOICES.length){await loadVartaVoices();if(!VARTALOOP_VOICES.length)return openOwner()}if(!isVarta&&!plugUrl)return openOwner();HIST.unshift({dt:new Date().toLocaleString(),txt:sc.value});if(HIST.length>20)HIST.pop();localStorage.setItem("fhist",JSON.stringify(HIST));gb.disabled=true;pr.style.display="block";ot.style.display="none";try{let chunks=await FRUXA_ENGINE.generateSequential(D,SV,activeVoices(),plugUrl,(c,t,spk)=>{const p=Math.round((c/t)*100);pc.textContent=p+"%";pf.style.width=p+"%";st.textContent=`Generating ${spk} (${c}/${t})...`});const gap=Math.max(0,+gapBox.value||150);const wavBlob=FRUXA_ENGINE.buildWav(chunks,gap,24000);const url=URL.createObjectURL(wavBlob);au.src=url;dl.href=url;await consumePlanQuota();ot.style.display="block";pr.style.display="none"}catch(e){alert(e.message);pr.style.display="none"}finally{gb.disabled=false}}
+sc.value=localStorage.getItem("fdraft_new")||"";rebuildV();showGoogleUser();refreshPlanStatus();chk();FRUXA_SERVERS.syncPlug();checkPlugStatus();
 
 </script>
 </body>
 </html>
+
+<style>#proModal.ov{background:rgba(0,0,0,.99)}</style>
