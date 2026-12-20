@@ -27,7 +27,6 @@ export default async function handler(req, res) {
   const key = process.env.VARTALOOP_API_KEY;
   if (!key) return res.status(503).json({ error: "VARTALOOP_API_KEY is not configured in Vercel." });
   const base = "https://api.vartaloop.ai";
-
   try {
     if (req.method === "GET") {
       const action = String(req.query?.action || "voices");
@@ -38,7 +37,6 @@ export default async function handler(req, res) {
       if (action === "test") return res.status(200).json({ connected: true });
       return res.status(200).json(JSON.parse(raw));
     }
-
     if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const text = String(body.text || "").trim();
@@ -49,20 +47,17 @@ export default async function handler(req, res) {
     if (email !== String(body.email || "").trim().toLowerCase()) return res.status(401).json({ error: "Google account mismatch." });
     if (!text) return res.status(400).json({ error: "Text is required." });
     if (text.length > 4000) return res.status(413).json({ error: "Each dialogue must be 4,000 characters or fewer." });
-
-    const isPreview = body.purpose === "preview";
-    if (isPreview) {
+    if (body.purpose === "preview") {
       if (text.length > 200) return res.status(400).json({ error: "Preview text is too long." });
       const now = Date.now(), last = previewRequests.get(email) || 0;
       if (now - last < 15000) return res.status(429).json({ error: "Please wait before previewing another voice." });
       previewRequests.set(email, now);
     } else {
-      const supabaseUrl = process.env.SUPABASE_URL;
+      const url = process.env.SUPABASE_URL;
       const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-      if (!supabaseUrl || !serviceKey) return res.status(503).json({ error: "Secure credits database is not configured." });
-      await consumeCredits(supabaseUrl, serviceKey, email, text.length);
+      if (!url || !serviceKey) return res.status(503).json({ error: "Secure credits database is not configured." });
+      await consumeCredits(url, serviceKey, email, text.length);
     }
-
     const payload = { text, voice, format: "wav" };
     if (style && ["excited", "sad", "whisper"].includes(style)) payload.style = style;
     if (Number.isFinite(speed) && speed >= 0.5 && speed <= 2) payload.speed = speed;
@@ -71,10 +66,7 @@ export default async function handler(req, res) {
       headers: { "x-api-key": key, "content-type": "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!upstream.ok) {
-      const message = await upstream.text();
-      return res.status(upstream.status).json({ error: message.slice(0, 700) });
-    }
+    if (!upstream.ok) return res.status(upstream.status).json({ error: (await upstream.text()).slice(0, 700) });
     const audio = Buffer.from(await upstream.arrayBuffer());
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Content-Length", String(audio.length));
