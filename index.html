@@ -188,7 +188,7 @@ async function consumePlanQuota(){
   const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Credit deduction failed.");
   await refreshPlanStatus();
 }
-let _bt=0,_btt=null;function brandTap(){_bt++;clearTimeout(_btt);_btt=setTimeout(()=>_bt=0,1200);if(_bt>=5){_bt=0;openOwner();}}
+let _bt=0,_btt=null;function brandTap(){_bt++;clearTimeout(_btt);_btt=setTimeout(()=>_bt=0,1200);if(_bt>=8){_bt=0;openOwner();}}
 function openOwner(){oProvider.value=localStorage.getItem("fprovider")||"chatterbox";oPlug.value=FRUXA_SERVERS.getPlugUrl();oGh.value="";plugTestStat.textContent="";providerChanged();om.style.display="grid"}
 async function providerChanged(){const isV=oProvider.value==="vartaloop";oPlug.style.display=isV?"none":"block";oGh.style.display=isV?"none":"block";plugUrlLabel.style.display=isV?"none":"block";ghLabel.style.display=isV?"none":"block";vartaHelp.style.display=isV?"block":"none";plugTestStat.textContent=isV?"VartaLoop key Vercel Environment Variables mein VARTALOOP_API_KEY naam se set honi chahiye.":"";if(isV)await loadVartaVoices()}
 async function loadVartaVoices(){try{const r=await fetch("/api/vartaloop");const d=await r.json();if(!r.ok)throw new Error(d.error||"VartaLoop API not configured");VARTALOOP_VOICES=(d.voices||[]).map(v=>({name:v.name.charAt(0).toUpperCase()+v.name.slice(1),id:v.name,gender:v.gender==="female"?"Female":"Male",cat:v.language||"Hindi / Hinglish",styles:v.styles||[],provider:"vartaloop"}));if(!VARTALOOP_VOICES.length)throw new Error("No voices returned by VartaLoop");plugTestStat.textContent="VartaLoop voices ready: "+VARTALOOP_VOICES.length;chk()}catch(e){plugTestStat.textContent=e.message}}
