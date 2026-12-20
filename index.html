@@ -174,7 +174,7 @@ async function buyPlan(plan){
   }catch(e){msg.textContent=e.message||"Payment setup error.";alert(msg.textContent);}
 }
 function checkPlanQuota(){
-  const p=currentPlan(),chars=D.reduce((n,x)=>n+x.t.length,0),words=D.reduce((n,x)=>n+x.t.trim().split(/\\s+/).filter(Boolean).length,0);
+  const p=currentPlan(),chars=D.reduce((n,x)=>n+x.t.length,0),words=D.reduce((n,x)=>n+x.t.trim().split(/\s+/).filter(Boolean).length,0);
   if(p.plan==="free"){
     if((p.used||0)+words>280){alert("Free plan ki 2-minute lifetime limit poori ho gayi. Basic ya Premium plan lein.");return false;}
   }else{
@@ -183,7 +183,7 @@ function checkPlanQuota(){
   return true;
 }
 function consumePlanQuota(){
-  const p=currentPlan(),words=D.reduce((n,x)=>n+x.t.trim().split(/\\s+/).filter(Boolean).length,0),chars=D.reduce((n,x)=>n+x.t.length,0);
+  const p=currentPlan(),words=D.reduce((n,x)=>n+x.t.trim().split(/\s+/).filter(Boolean).length,0),chars=D.reduce((n,x)=>n+x.t.length,0);
   if(p.plan==="free"){p.used=(p.used||0)+words;localStorage.setItem("fruxa_free_words_used",String(p.used));}
   else{p.used=(p.used||0)+chars;localStorage.setItem(FRUXA_PLAN_KEY,JSON.stringify(p));}
   refreshPlanStatus();
