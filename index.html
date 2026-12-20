@@ -5,19 +5,19 @@
 <title>Fruxa Voice Studio</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#160b07;color:#e6f4f1;padding:10px}
+body{margin:0;background:#000;color:#e6f4f1;padding:10px}
 .w{max-width:940px;margin:auto}
-.c{background:#1b100b;border:1px solid #50301e;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:0 0 10px rgba(120,65,30,.18)}
+.c{background:#020202;border:1px solid #171717;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:none}
 .r{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-button,select,input,textarea{background:#1b100b;color:#e6f4f1;border:1px solid #50301e;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer;transition:.15s}
-button{box-shadow:0 0 8px rgba(180,100,50,.22),0 0 5px rgba(139,92,246,.2)}\nbutton:hover{filter:brightness(1.12);box-shadow:0 0 12px rgba(96,165,250,.34),0 0 6px rgba(139,92,246,.22)}
+button,select,input,textarea{background:#090909;color:#e6f4f1;border:1px solid #242424;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer;transition:.15s}
+button{box-shadow:0 0 8px rgba(59,130,246,.16),0 0 2px rgba(139,92,246,.18)}\nbutton:hover{filter:brightness(1.12);box-shadow:0 0 12px rgba(96,165,250,.34),0 0 6px rgba(139,92,246,.22)}
 .btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#032217;border:none;font-weight:700}
 .btn-blue{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;font-weight:700}
 .btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;font-weight:700}
 .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;font-weight:700}
 .btn-red{background:#2b1218;color:#f87171;border:1px solid #7f1d1d;font-weight:600}
 .e{background:#0c2b24;color:#10b981;border:1px solid #154c3f;border-radius:16px;padding:4px 9px;font-size:11px}
-textarea{width:100%;height:185px;background:#0b0705;color:#f0fdf4;border:1px solid #50301e;border-radius:12px;padding:11px;margin:8px 0;font-size:13px;line-height:1.5;resize:vertical}
+textarea{width:100%;height:185px;background:#000;color:#f0fdf4;border:1px solid #222;border-radius:12px;padding:11px;margin:8px 0;font-size:13px;line-height:1.5;resize:vertical}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .sbox{background:#020202;border:1px solid #1b1b1b;border-radius:10px;padding:8px 10px}
 .sbox small{display:block;font-size:10px;color:#7ca1b2;text-transform:uppercase;letter-spacing:.5px}
@@ -71,7 +71,7 @@ a{color:#10b981;text-decoration:none}
   <div class="r" style="margin-top:10px"><button class="btn-blue" onclick="testPlug()">Test Plug</button><button class="btn-green" onclick="saveOwner()">Connect & Save</button></div>
 </div></div>
   <div class="w">
-  <div class="c r"><div onclick="brandTap()" style="cursor:pointer;user-select:none;position:relative;top:-3px"><b id="brandName" style="font-size:11px;letter-spacing:1.5px">FRUXA VOICE STUDIO</b></div><div class="r"><button class="btn-purple" onclick="proModal.style.display='grid'">Pro</button><button data-btn="voiceClone" class="btn-blue" onclick="openClone()">Voice Clone</button><button id="googleLoginBtn" class="btn-green" onclick="googleLogin()" title="Google Login">👤</button><span id="googleUser" style="display:none;font-size:11px;color:#10b981"></span><button data-btn="history" class="btn-blue" onclick="openHist()">History</button><button data-btn="upscaler" class="btn-orange" onclick="um.style.display='grid'">8K Upscaler</button></div></div>
+  <div class="c r"><div onclick="brandTap()" style="cursor:pointer;user-select:none"><b id="brandName" style="font-size:15px">Fruxa Voice Studio</b> <small id="brandTag" style="color:#10b981;font-size:10px">PRO AI STUDIO • 26 VOICES</small></div><div class="r"><button class="btn-purple" onclick="proModal.style.display='grid'">💎 Pro Plans</button><button id="googleLoginBtn" class="btn-purple" onclick="googleLogin()">🔐 Google Login</button><span id="googleUser" style="display:none;font-size:11px;color:#10b981"></span><button data-btn="history" class="btn-blue" onclick="openHist()">History</button><button data-btn="voiceClone" class="btn-green" onclick="openClone()">Voice Clone</button><button data-btn="upscaler" class="btn-orange" onclick="um.style.display='grid'">8K Upscaler</button></div></div>
 
   <div id="proModal" class="ov" style="display:none"><div class="md" style="max-width:680px"><div class="r"><b style="font-size:15px;color:#c4b5fd">Fruxa Pro Plans & Payment</b><button class="btn-red" onclick="proModal.style.display='none'">Close ✕</button></div><div class="c" id="fruxaPlans" style="border:1px solid #8b5cf6;margin-top:10px">
     <div class="r"><b style="font-size:15px;color:#c4b5fd">Fruxa Plans & Payment</b><span id="fruxaPlanStatus" class="e">Free plan • 2 minutes</span></div>
@@ -84,10 +84,10 @@ a{color:#10b981;text-decoration:none}
     <div id="fruxaPayMsg" style="font-size:12px;color:#10b981;margin-top:8px"></div>
   </div></div></div>
   <div id="clBox" class="c" style="display:none"><div class="r"><b style="font-size:12px">Saved Clones (<span id="ccnt">0</span>):</b><button class="btn-green" onclick="openClone()">Add Clone</button></div><div id="clList" style="margin-top:5px"></div></div>                                                                                                                                                                                   
-  <div class="r"><b>Script Editor</b><div class="r"><button class="btn-orange" onclick="autoEmo()">✨ Auto-Emotion</button><label style="background:#10232d;border:1px solid #1c3b4b;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer">Upload .txt<input type="file" id="fi" accept=".txt" hidden></label><button data-btn="downloadTxt" onclick="dlTxt()">Download .txt</button><button data-btn="clear" class="btn-red" onclick="clr()">Clear</button></div></div>
+  <div class="r"><b>Script Editor</b><div class="r"><button class="btn-purple" onclick="autoEmo()">✨ Auto-Emotion</button><label style="background:#10232d;border:1px solid #1c3b4b;padding:6px 12px;border-radius:18px;font-size:12px;cursor:pointer">Upload .txt<input type="file" id="fi" accept=".txt" hidden></label><button data-btn="downloadTxt" onclick="dlTxt()">Download .txt</button><button data-btn="clear" class="btn-red" onclick="clr()">Clear</button></div></div>
     <div class="r" style="justify-content:flex-start;margin-top:8px"><button class="e" onclick="emo('[happy]')">[happy]</button><button class="e" onclick="emo('[sad]')">[sad]</button><button class="e" onclick="emo('[angry]')">[angry]</button><button class="e" onclick="emo('[excited]')">[excited]</button><button class="e" onclick="emo('[whisper]')">[whisper]</button><button class="e" onclick="emo('[friendly]')">[friendly]</button><button class="e" onclick="emo('[serious]')">[serious]</button></div>
     <textarea id="sc" oninput="saveDraft();updStats()" placeholder="Paste your multi-speaker script here (e.g. Narrator: Hello)..."></textarea>
-    <div class="r" style="justify-content:flex-end"><button data-btn="checkScript" class="btn-blue" style="padding:8px 16px" onclick="chk()">✓ Check My Script</button></div>
+    <div class="r" style="justify-content:flex-end"><button data-btn="checkScript" class="btn-green" style="padding:8px 16px" onclick="chk()">Check My Script</button></div>
   </div>
   <div class="c">
     <div class="stats">
