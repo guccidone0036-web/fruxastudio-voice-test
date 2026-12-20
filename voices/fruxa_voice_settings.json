@@ -16,82 +16,82 @@
   },
   "04_zoya_young_woman": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "05_neha_young_woman": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "06_kavita_adult_woman": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "07_ananya_adult_woman": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.91
   },
   "08_sunita_adult_woman": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "09_priya_adult_woman": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.91
   },
   "10_meera_adult_woman": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.91
   },
   "11_pooja_adult_woman": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "12_raju_young_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "13_vikram_young_man": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "14_nikhil_young_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "15_karan_young_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "16_chintu_young_boy": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.90
   },
   "17_raj_senior_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 1.0
   },
   "18_aarav_adult_man": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.91
   },
   "19_rameshwar_senior_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "20_kabir_adult_man": {
@@ -101,7 +101,7 @@
   },
   "21_suresh_senior_man": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.65,
+    "cfg_weight": 0.6,
     "temperature": 0.96
   },
   "22_mahesh_senior_man": {
