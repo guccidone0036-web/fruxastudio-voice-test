@@ -22,6 +22,13 @@ export default async function handler(req,res) {
     const b=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});
     const email=await verifyGoogle(String(b.googleCredential||""));
     if(email!==String(b.email||"").toLowerCase()) return res.status(401).json({error:"Google account mismatch."});
+    const isOwner = email === "guccidone0036@gmail.com";
+    if(isOwner && b.action === "consume") {
+      const chars=Number(b.chars);
+      if(!Number.isSafeInteger(chars)||chars<=0) return res.status(400).json({error:"Invalid usage amount."});
+      return res.status(200).json({ok:true,owner:true,balanceChars:999999999});
+    }
+    if(isOwner) return res.status(200).json({ok:true,email,owner:true,balanceChars:999999999});
     if(b.action==="consume") {
       const chars=Number(b.chars);
       if(!Number.isSafeInteger(chars)||chars<=0) return res.status(400).json({error:"Invalid usage amount."});
