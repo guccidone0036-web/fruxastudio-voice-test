@@ -51,7 +51,7 @@
   },
   "11_pooja_adult_woman": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.96
   },
   "12_raju_young_man": {
@@ -66,22 +66,22 @@
   },
   "14_nikhil_young_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.90
   },
   "15_karan_young_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.96
   },
   "16_chintu_young_boy": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.90
   },
   "17_raj_senior_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 1.0
   },
   "18_aarav_adult_man": {
@@ -91,7 +91,7 @@
   },
   "19_rameshwar_senior_man": {
     "exaggeration": 0.0201,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.96
   },
   "20_kabir_adult_man": {
@@ -101,12 +101,12 @@
   },
   "21_suresh_senior_man": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 0.96
   },
   "22_mahesh_senior_man": {
     "exaggeration": 0.0200,
-    "cfg_weight": 0.7,
+    "cfg_weight": 0.65,
     "temperature": 1.0
   },
   "23_aman_young_man": {
