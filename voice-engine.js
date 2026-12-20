@@ -51,7 +51,7 @@ window.FRUXA_ENGINE = {
       const ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000}),pcmChunks=new Array(dialogues.length);
       let next=0,done=0;const workersCount=Math.min(3,dialogues.length);
       const worker=async()=>{while(next<dialogues.length){const idx=next++,item=dialogues[idx],vIdx=speakerMap[item.s]!=null?speakerMap[item.s]:0,v=allVoices[vIdx]||allVoices[0];
-        const res=await fetch("/api/vartaloop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:item.t,voice:v.id,style:["excited","sad","whisper"].includes(item.e)?item.e:"",format:"wav"})});
+        const res=await fetch("/api/vartaloop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:item.t,voice:v.id,style:["excited","sad","whisper"].includes(item.e)?item.e:"",format:"wav",email:(JSON.parse(localStorage.getItem("fruxa_google_user")||"{}").email||""),googleCredential:(JSON.parse(localStorage.getItem("fruxa_google_user")||"{}").credential||"")})});
         if(!res.ok){let msg="VartaLoop request failed ("+res.status+")";try{msg=(await res.json()).error||msg}catch(e){}throw new Error(msg)}
         const dec=await ac.decodeAudioData(await res.arrayBuffer());pcmChunks[idx]=dec.getChannelData(0);done++;onProgress(done,dialogues.length,item.s);
       }};
