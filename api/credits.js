@@ -28,7 +28,9 @@ export default async function handler(req,res) {
       const balance=await rpc(url,key,"fruxa_credit_consume",{p_email:email,p_chars:chars});
       return res.status(200).json({ok:true,balanceChars:balance});
     }
-    const balance=await rpc(url,key,"fruxa_credit_balance",{p_email:email});
+    const deviceKey=String(b.deviceKey||"");
+    const offerActive=Date.now() < Date.parse("2026-12-25T18:30:00Z");
+    const balance=await rpc(url,key,"fruxa_claim_device_gift",{p_email:email,p_device_hash:deviceKey,p_offer_active:offerActive});
     return res.status(200).json({ok:true,email,balanceChars:balance});
   } catch(e) { return res.status(400).json({error:e?.message||"Credits request failed."}); }
 }
