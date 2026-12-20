@@ -20,7 +20,10 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!keyId || !keySecret) return res.status(503).json({ error: "Razorpay live keys are not configured in Vercel." });
+  if (!supabaseUrl || !supabaseServiceKey) return res.status(503).json({ error: "Secure credits database is not configured in Vercel yet." });
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const planId = String(body.plan || "").toLowerCase();
@@ -45,7 +48,7 @@ export default async function handler(req, res) {
     if (payment.order_id !== orderId || order.id !== orderId || payment.status !== "captured" || order.status !== "paid") return res.status(402).json({ error: "Payment is not captured yet. Plan remains inactive." });
     if (payment.amount !== plan.amount || order.amount !== plan.amount || payment.currency !== "INR" || order.currency !== "INR") return res.status(400).json({ error: "Payment amount/currency mismatch." });
     if (String(order.notes?.plan || "").toLowerCase() !== planId || String(order.notes?.email || "").toLowerCase() !== verifiedEmail) return res.status(400).json({ error: "Order does not match this Google account or plan." });
-    return res.status(200).json({ verified: true, plan: planId, planName: plan.name, email: verifiedEmail, quota: plan.quota, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000, paymentId, orderId });
+    const dbRes = await fetch(supabaseUrl.replace(/\\/$/, "") + "/rest/v1/rpc/fruxa_credit_payment", {\n      method: "POST",\n      headers: { apikey: supabaseServiceKey, Authorization: "Bearer " + supabaseServiceKey, "Content-Type": "application/json" },\n      body: JSON.stringify({ p_payment_id: paymentId, p_order_id: orderId, p_email: verifiedEmail, p_plan_id: planId, p_amount_paise: plan.amount, p_credits_chars: plan.quota, p_currency: "INR" })\n    });\n    const dbRaw = await dbRes.text();\n    if (!dbRes.ok) return res.status(502).json({ error: "Payment verified, but secure crediting failed. Contact support with payment ID " + paymentId + ". Details: " + dbRaw.slice(0, 300) });\n    const creditResult = JSON.parse(dbRaw);\n    return res.status(200).json({ verified: true, credited: creditResult.credited, plan: planId, planName: plan.name, email: verifiedEmail, purchasedCredits: plan.quota, balanceChars: creditResult.balance_chars, paymentId, orderId });
   } catch (e) {
     return res.status(400).json({ error: e?.message || "Payment verification failed." });
   }
