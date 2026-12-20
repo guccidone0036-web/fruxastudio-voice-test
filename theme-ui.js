@@ -28,8 +28,8 @@ window.FRUXA_UI = {
     const st = document.createElement("style");
     st.id = "fruxa-neon-css";
     st.textContent = `
-      body{background:radial-gradient(circle at top,#0a0f2c 0%,#03050f 60%,#010208 100%)!important;color:#f8fafc!important}
-      .c{background:linear-gradient(165deg,rgba(10,14,36,.96),rgba(4,6,18,.98))!important;border:1.5px solid rgba(56,189,248,.4)!important;box-shadow:0 6px 24px rgba(0,0,0,.7),inset 0 0 12px rgba(99,102,241,.1)!important;border-radius:18px!important}
+      body{background:radial-gradient(circle at top,#2b160b 0%,#170b06 58%,#0b0503 100%)!important;color:#f8fafc!important}
+      .c{background:linear-gradient(165deg,rgba(45,25,14,.96),rgba(22,11,6,.98))!important;border:1.5px solid rgba(180,110,65,.42)!important;box-shadow:0 6px 24px rgba(0,0,0,.7),inset 0 0 12px rgba(180,100,50,.12)!important;border-radius:18px!important}
       .fx-hero{background:linear-gradient(135deg,#1e1145 0%,#0f1e4a 50%,#1b1448 100%)!important;border:1.5px solid #6366f1!important;box-shadow:0 0 26px rgba(79,70,229,.4)!important}
       button,label.fx-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:999px!important;font-weight:700!important;padding:6px 11px!important;font-size:11.5px!important;white-space:nowrap!important;transition:.2s!important}
       .btn-blue{background:linear-gradient(135deg,#073b66,#0c4a82)!important;border:1.2px solid #38bdf8!important;box-shadow:0 0 12px rgba(14,165,233,.45)!important;color:#e0f2fe!important}
@@ -62,9 +62,15 @@ window.FRUXA_UI = {
       topRow.style.display = "flex";
       topRow.style.justifyContent = "space-between";
       topRow.style.alignItems = "center";
-      topRow.innerHTML = `${this.svg.wave}<div style="text-align:center"><b id="brandName" style="font-size:19px;letter-spacing:.3px">Fruxa <span style="color:#60a5fa">Voice</span> Studio</b><div id="brandTag" style="font-size:10px;color:#cbd5e1;letter-spacing:1.2px;margin-top:2px">━━ PRO AI STUDIO • 26 VOICES ━━</div></div>${this.svg.headphone}`;
+      topRow.innerHTML = `<div style="width:34px"></div><div onclick="brandTap()" style="text-align:center;cursor:pointer;user-select:none"><b id="brandName" style="font-size:11px;letter-spacing:1.5px">FRUXA VOICE STUDIO</b></div><div style="width:34px"></div>`;
       const btnRow = cards[0].children[1];
-      if (btnRow) { btnRow.style.width = "100%"; btnRow.style.justifyContent = "center"; btnRow.style.marginTop = "8px"; }
+      if (btnRow) { btnRow.style.width = "100%"; btnRow.style.justifyContent = "center"; btnRow.style.marginTop = "8px"; btnRow.style.gap = "7px"; }
+      const proBtn=btnRow&&btnRow.querySelector("button[onclick*=proModal]");const cloneBtn=btnRow&&btnRow.querySelector('[data-btn="voiceClone"]');const loginBtn=btnRow&&btnRow.querySelector("#googleLoginBtn");
+      if(proBtn){proBtn.textContent="Pro";proBtn.style.order="1";}
+      if(cloneBtn){cloneBtn.innerHTML=this.svg.mic+" Voice Clone";cloneBtn.className="btn-blue";cloneBtn.style.order="2";}
+      if(loginBtn){loginBtn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';loginBtn.title="Google Login";loginBtn.style.order="3";loginBtn.style.minWidth="34px";loginBtn.style.padding="6px 9px";}
+      const histBtn=btnRow&&btnRow.querySelector('[data-btn="history"]');if(histBtn)histBtn.style.order="4";const upBtn=btnRow&&btnRow.querySelector('[data-btn="upscaler"]');if(upBtn)upBtn.style.order="5";
+      const emoBtn=document.querySelector('button[onclick="autoEmo()"]');if(emoBtn){emoBtn.className="btn-orange";emoBtn.style.boxShadow="0 0 14px rgba(245,158,11,.5)";}const checkBtn=document.querySelector('[data-btn="checkScript"]');if(checkBtn){checkBtn.className="btn-blue";checkBtn.innerHTML=this.svg.check+" Check My Script";}
       const edTitle = cards[2] && cards[2].querySelector("b");
       if (edTitle) edTitle.innerHTML = `${this.svg.pen} <span style="font-size:16px;vertical-align:middle">Script Editor</span>`;
       const lbl = cards[2] && cards[2].querySelector("label");
