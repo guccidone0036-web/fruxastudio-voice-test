@@ -1,21 +1,21 @@
 {
   "01_shima_child_girl": {
-    "exaggeration": 0.0081,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.65,
     "temperature": 1.0
   },
   "02_diya_child_girl": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.65,
     "temperature": 1.0
   },
   "03_riya_child_girl": {
-    "exaggeration": 0.0041,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.55,
     "temperature": 1.0
   },
   "04_zoya_young_woman": {
-    "exaggeration": 0.0081,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.6,
     "temperature": 0.96
   },
@@ -25,17 +25,17 @@
     "temperature": 1.0
   },
   "06_kavita_adult_woman": {
-    "exaggeration": 0.0101,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.7,
     "temperature": 1.0
   },
   "07_ananya_adult_woman": {
-    "exaggeration": 0.0031,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.85,
     "temperature": 0.91
   },
   "08_sunita_adult_woman": {
-    "exaggeration": 0.0101,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.7,
     "temperature": 0.96
   },
@@ -60,7 +60,7 @@
     "temperature": 1.0
   },
   "13_vikram_young_man": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.65,
     "temperature": 1.0
   },
@@ -75,7 +75,7 @@
     "temperature": 0.96
   },
   "16_chintu_young_boy": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.7,
     "temperature": 1.0
   },
@@ -85,7 +85,7 @@
     "temperature": 1.0
   },
   "18_aarav_adult_man": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.65,
     "temperature": 0.91
   },
@@ -100,12 +100,12 @@
     "temperature": 0.96
   },
   "21_suresh_senior_man": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.7,
     "temperature": 0.96
   },
   "22_mahesh_senior_man": {
-    "exaggeration": 0.0001,
+    "exaggeration": 0.0200,
     "cfg_weight": 0.7,
     "temperature": 1.0
   },
