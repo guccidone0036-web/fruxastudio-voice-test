@@ -28,8 +28,8 @@ window.FRUXA_UI = {
     const st = document.createElement("style");
     st.id = "fruxa-neon-css";
     st.textContent = `
-      body{background:radial-gradient(circle at top,#2b160b 0%,#170b06 58%,#0b0503 100%)!important;color:#f8fafc!important}
-      .c{background:linear-gradient(165deg,rgba(45,25,14,.96),rgba(22,11,6,.98))!important;border:1.5px solid rgba(180,110,65,.42)!important;box-shadow:0 6px 24px rgba(0,0,0,.7),inset 0 0 12px rgba(180,100,50,.12)!important;border-radius:18px!important}
+      body{background:radial-gradient(circle at top,#0a0f2c 0%,#03050f 60%,#010208 100%)!important;color:#f8fafc!important}
+      .c{background:linear-gradient(165deg,rgba(10,14,36,.96),rgba(4,6,18,.98))!important;border:1.5px solid rgba(56,189,248,.4)!important;box-shadow:0 6px 24px rgba(0,0,0,.7),inset 0 0 12px rgba(99,102,241,.1)!important;border-radius:18px!important}
       .fx-hero{background:linear-gradient(135deg,#1e1145 0%,#0f1e4a 50%,#1b1448 100%)!important;border:1.5px solid #6366f1!important;box-shadow:0 0 26px rgba(79,70,229,.4)!important}
       button,label.fx-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:999px!important;font-weight:700!important;padding:6px 11px!important;font-size:11.5px!important;white-space:nowrap!important;transition:.2s!important}
       .btn-blue{background:linear-gradient(135deg,#073b66,#0c4a82)!important;border:1.2px solid #38bdf8!important;box-shadow:0 0 12px rgba(14,165,233,.45)!important;color:#e0f2fe!important}
