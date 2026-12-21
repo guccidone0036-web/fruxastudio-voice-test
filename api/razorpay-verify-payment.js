@@ -1,8 +1,8 @@
 import crypto from "crypto";
 
 const PLANS = {
-  basic: { name: "Basic", amount: 9900, quota: 60000 },
-  premium: { name: "Premium", amount: 19900, quota: 140000 }
+  basic: { name: "Basic", amount: 9900, quota: 50000 },
+  premium: { name: "Premium", amount: 19900, quota: 110000 }
 };
 const GOOGLE_CLIENT_ID = "22234869576-gn07rrdp9erdjlrt3v9vmrbppnculd8q.apps.googleusercontent.com";
 
