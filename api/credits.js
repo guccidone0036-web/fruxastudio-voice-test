@@ -1,4 +1,5 @@
 const GOOGLE_CLIENT_ID = "22234869576-gn07rrdp9erdjlrt3v9vmrbppnculd8q.apps.googleusercontent.com";
+const OWNER_EMAIL = "guccidone0036@gmail.com";
 async function verifyGoogle(idToken) {
   if (!idToken) throw new Error("Google login required.");
   const r = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken));
@@ -22,6 +23,7 @@ export default async function handler(req,res) {
     const b=typeof req.body==="string"?JSON.parse(req.body):(req.body||{});
     const email=await verifyGoogle(String(b.googleCredential||""));
     if(email!==String(b.email||"").toLowerCase()) return res.status(401).json({error:"Google account mismatch."});
+    if(email===OWNER_EMAIL) return res.status(200).json({ok:true,owner:true,balanceChars:0});
     if(b.action==="consume") {
       const chars=Number(b.chars);
       if(!Number.isSafeInteger(chars)||chars<=0) return res.status(400).json({error:"Invalid usage amount."});
