@@ -155,6 +155,7 @@ async function refreshPlanStatus(){
   try{
     const r=await fetch("/api/credits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email,googleCredential:u.credential})});
     const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Balance unavailable");
+    if(d.owner){el.textContent="Owner account • Unlimited voice generation";return}
     el.textContent="Prepaid balance • "+Number(d.balanceChars||0).toLocaleString()+" characters (never expires)";
   }catch(e){el.textContent="Credit balance check failed • "+e.message}
 }
@@ -192,6 +193,7 @@ async function checkPlanQuota(){
   try{
     const r=await fetch("/api/credits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:u.email,googleCredential:u.credential})});
     const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Balance check failed.");
+    if(d.owner)return true;
     if(chars>Number(d.balanceChars||0)){alert("Insufficient credits. Current balance: "+Number(d.balanceChars||0).toLocaleString()+" characters. Script chhoti karein ya Basic/Premium credits buy karein.");return false;}
     return true;
   }catch(e){alert("Secure credit check failed: "+e.message);return false;}
